@@ -3,10 +3,12 @@ import math
 
 # Sales tax function
 def salesTax(n):
+    print("salesTax called!")
     return n * 1.07
 
 # floor function
 def floor(n):
+    print("floor called!")
     return math.floor(n)
 
 # map, as a list comprehension

@@ -6,6 +6,7 @@ import Prelude hiding
 {- -----------------------------------------------------------------------------
 Talk for Augustana College, Weds Feb 25, 2026
 Alex Hubers, University of Iowa
+20 minutes? 40 minutes? Can't recall.
 --------------------------------------------------------------------------------
 -- (1) introduction.
 
@@ -16,12 +17,11 @@ Some ground rules:
    so ask questions and answer mine.
 
 SAY:
-Today I want to share a topic I love: functional programming in Haskell.
-To keep things accessible, I’ve restricted our scope to one idea:
-**equational reasoning**.
+Today I want to share a topic I love: functional programming.
+This talk is in some ways an advertisement for a programming paradigm called "Pure functional programming". To limit this talk's scope, we'll limit ourselves to just one of its benefits: **equational reasoning**.
 
 SAY: 
-To introduce it, here’s a question that fascinated me as an undergrad:
+To introduce the topic, one thing that interested me a lot in undergrad was that in Math classes we talked about functions and in computer science we also talked about functions. But they weren't quite the same thing. And I was really interested in thinking about what we could do to make them more similar. So to start, I'll ask:
 
 WRITE: 
 ## How are mathematical functions different from programming language functions?
@@ -55,8 +55,8 @@ You will learn to:
 x = 1 + 1
 -- I will be evaluating Haskell code in comments like this:
 
--- >>> x + 2
--- 4
+-- >>> x + 2 + 3 * 2
+-- C:\Users\ahube\AppData\Local\Temp\ext1394: withFile: resource busy (file is locked)
 
 --------------------------------------------------------------------------------
 -- (2) referential transparency
@@ -89,6 +89,8 @@ print(inc(10))
 --    inc(10) = 12
 -- therefore:
 --    inc(10) != inc(10)
+-- SAY:
+--   This is a problem! Functions don't behave this way!
 
 --------------------------------------------------------------------------------
 -- 3. Haskell functions & equational reasoning (5 minutes)
@@ -148,8 +150,8 @@ Moving on, let's see how this function works on `items`.
  -} 
 
 -- SAY: 
---   Because I'm a discrete mathematician, I am uncomfortable with floating point
---   precision. 
+--   Because I'm a discrete mathematician, I am uncomfortable
+--   with floating point precision. 
 --   Let's just suppose that we have run out all coin change at our store,
 --   and so we're going to round down each item. 
 -- >>> floor 1.23
@@ -177,6 +179,7 @@ floorAll (x : xs) = floor x : floorAll xs
 -- A: We replaced "salesTax" with "floor".
 
 -- SAY:
+-- I like to think that Computer Scientists deal and trade in **abstractions**.
 -- Let's abstract the structure of these two functions. 
 -- We will do so by using a *higher-order* function. 
 -- DO IN REAL TIME: 
@@ -245,6 +248,8 @@ START WITH:
   = map f (map g [x1 , ... , xn])
 SAY:
   We need to fill in the middle. 
+CALL: 
+  How should we approach this proof?
 
 Answer:
   map (f . g) [x1 , ... , xn]
@@ -262,6 +267,8 @@ Answer:
       map (f . g) [x1 , ... , xn]
     or 
       map f (map g [x1 , ... , xn])
+    ADD: Even disregarding its asymptotic complexity,
+    which one "feels" like it's doing less work?
 
 Answer: 
   The first one only iterates over the list once, and so 
@@ -340,3 +347,73 @@ powerset (x : xs) = map (cons x) (powerset xs) ++ powerset xs
 
 -- >>> powerset [1, 2, 3]
 -- [[1,2,3],[1,2],[1,3],[1],[2,3],[2],[3],[]]
+
+
+-- The good news: this is actually why type theory was invented. 
+sort :: [Int] -> [Int]
+sort = undefined
+
+pi :: Float
+pi = 3.14
+
+{- 
+What is computation? 
+
+One idea: the Von Neumann model of a computer. So computation is 
+changes made to registers. Same idea with Turing Machines. 
+
+
+The *functional idea of computation* is *rewriting*. 
+
+E.g., so if f(x) = x + 1, then 
+
+  f(f(3))
+= f(3 + 1)
+= (3 + 1) + 1
+= 4 + 1
+= 5
+
+Done! Other terminology: We have *terms*, and those *terms*
+"rewrite" to *normal forms*. We call this process *normalization*.
+A language is called "normalizing" if every term has a normal form!
+What is the problem with:
+
+the problem with:
+
+in Javascript:
+
+  function f(x) {
+    return x(x);
+  }
+
+  f(f);
+
+in Haskell:
+  f(x) = x(x)
+
+  f(f)
+= f(f)
+= f(f)
+= f(f)
+= f(f)
+= f(f)
+-}
+
+-- Try to assign a type to f!
+-- Start with:
+--   f :: a -> b 
+-- The game: figure out a and b!
+--  well, the input should be a function type because we it applied to something... 
+-- so a has the form "c -> d".
+-- Rather than write,
+-- map :: (a -> b) -> [a] -> [b]
+
+-- "Catch all the type errors during type checking" is called "Type Safety".
+-- This is like, the ground zero expectation of a good programming language.
+-- What mainstream languages have this guarantee?
+-- Ignoring unsafeCoerce, there is no way to encounter a type error in any
+-- Haskell program you write ever. 
+
+
+-- Java has the "Object" type, which is a stupid fucking idea. 
+-- Monads: get impure behavior in a pure language.
