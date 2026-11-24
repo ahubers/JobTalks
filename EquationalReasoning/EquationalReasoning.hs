@@ -18,10 +18,20 @@ Some ground rules:
 
 SAY:
 Today I want to share a topic I love: functional programming.
-This talk is in some ways an advertisement for a programming paradigm called "Pure functional programming". To limit this talk's scope, we'll limit ourselves to just one of its benefits: **equational reasoning**.
+This talk is in some ways an advertisement for a programming paradigm called
+"Pure functional programming". 
+
+SAY:
+I'd like to begin by saying that I am taking a bit of a risk: I'm
+introducing you to something I love, knowing you may not quite like it. I've
+really done my best to make functional programming approachable, which is hard 
+to do not because functional programming is particularly challenging, but 
+because it's so different from how imperative programming is taught.  But 
+I encourage you to remember that it's okay if not everything in this talk clicks
+right now---you're learning a different way to think about programming.
 
 SAY: 
-To introduce the topic, one thing that interested me a lot in undergrad was that in Math classes we talked about functions and in computer science we also talked about functions. But they weren't quite the same thing. And I was really interested in thinking about what we could do to make them more similar. So to start, I'll ask:
+My love for functional programming, and more broadly, programming languages, setms from a question that interested me a lot in undergrad. The question pertains to two concepts I saw in two different areas, but with the same name: functions. I saw them in both of my majors, but they weren't quite the same thing. And I was really interested in thinking about what we could do to make them more similar. So to start, I'll ask:
 
 WRITE: 
 ## How are mathematical functions different from programming language functions?
@@ -37,8 +47,10 @@ Possible answers:
 SAY:
 Functions in Haskell behave more like mathematical functions. In particular... 
 WRITE: 
-Two distinguishing features: functions...
+functions in Haskell...
 - 1. have no side-effects (purity)
+
+And also, something neat:
 - 2. can be inputs/outputs of other functions (higher-order)
 
 WRITE:
@@ -56,13 +68,15 @@ x = 1 + 1
 -- I will be evaluating Haskell code in comments like this:
 
 -- >>> x + 2 + 3 * 2
--- C:\Users\ahube\AppData\Local\Temp\ext1394: withFile: resource busy (file is locked)
+-- 10
 
 --------------------------------------------------------------------------------
 -- (2) referential transparency
 
 -- SAY:
--- First let's talk about why function purity can be desirable.
+-- First let's talk about why e.g. Python functions aren't quite math 
+-- functions. 
+
 -- (open Counter.py)
 -- (C-c C-c to load python code to repl.)
 {- 
@@ -92,8 +106,8 @@ print(inc(10))
 
 --------------------------------------------------------------------------------
 -- SAY:
--- I next want to demonstrate in Haskell why mathematical reasoning can be valuable,
--- which I'll do in a few steps. First, 
+-- I next want to demonstrate in Haskell why mathematical reasoning can
+-- be valuable, which I'll do in a few steps. First, 
 -- Functions in Haskell are written equationally, with inputs 
 -- on the LHS and outputs on the RHS. 
 
@@ -197,9 +211,11 @@ map f (x : xs) = f x : map f xs
 
 -- SAY:
 -- Now we can reimplement our functions using map. 
--- >>> map salesTax items
+itemsAfterTax = map salesTax items
+-- >>> itemsAfterTax
 -- [1.07,2.14,3.21]
 
+floorItems = map floor itemsAfterTax
 -- >>> map floor items
 -- [1,3,4]
 
