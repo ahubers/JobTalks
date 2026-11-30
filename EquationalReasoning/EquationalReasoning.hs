@@ -133,6 +133,17 @@ salesTaxAll (x : xs) = salesTax x : salesTaxAll xs
 --           ^   ^                  
 --        head   tail             
 {-
+SAY: 
+  Let's first talk about lists. A list can be either
+  - empty []
+  - or a head and a tail, written x : xs 
+
+  E.g. if 
+    xs = [xs_0, ... , xs_n] 
+  then 
+    (x : xs) = [x , xs_0, ... , xs_n]
+
+
 SAY:
   Recursion does not have to be scary!
 SAY:
@@ -220,16 +231,26 @@ map f (x : xs) = f x : map f xs
 -- SAY:
 -- Now we can reimplement our functions using map. 
 itemsAfterTax = map salesTax items
--- >>> itemsAfterTax
--- [1.07,2.14,3.21]
+
+-- SAY:
+--   Compare the following:
+-- >>> map salesTax items
+-- [21.400000000000002,37.45,53.5]
+
+-- >>> salesTaxAll items
+-- [21.400000000000002,37.45,53.5]
 
 floorItems = map floor itemsAfterTax
--- >>> map floor items
--- [1,3,4]
 
--- WRITE:
---   In general, we can use equational reasoning to show that:
---   map f [x1 , ... , xn ] = [f x1 , ... , f xn]
+-- SAY:
+--   And compare:
+-- >>> floorItems
+-- [21,37,53]
+
+-- >>> map floor (map salesTax items)
+-- [21,37,53]
+
+-- This is interesting... we called map twice here.
 
 --------------------------------------------------------------------------------
 -- We next need to talk about *function composition*
