@@ -67,8 +67,8 @@ You will learn to:
 x = 1 + 1
 -- I will be evaluating Haskell code in comments like this:
 
--- >>> x + 2 + 3 * 2
--- 10
+-- >>> x + 2 + 3 * 4
+-- 16
 
 --------------------------------------------------------------------------------
 -- (2) referential transparency
