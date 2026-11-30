@@ -30,8 +30,14 @@ because it's so different from how imperative programming is taught.  But
 I encourage you to remember that it's okay if not everything in this talk clicks
 right now---you're learning a different way to think about programming.
 
-SAY: 
-My love for functional programming, and more broadly, programming languages, setms from a question that interested me a lot in undergrad. The question pertains to two concepts I saw in two different areas, but with the same name: functions. I saw them in both of my majors, but they weren't quite the same thing. And I was really interested in thinking about what we could do to make them more similar. So to start, I'll ask:
+SAY:
+
+My love for functional programming, and more broadly, programming
+languages, setms from a question that interested me a lot in undergrad. The
+question pertains to two concepts I saw in two different areas, but with the
+same name: functions. I saw them in both of my majors, but they weren't quite
+the same thing. And I was really interested in thinking about what we could do
+to make them more similar. So to start, I'll ask:
 
 WRITE: 
 ## How are mathematical functions different from programming language functions?
@@ -126,38 +132,40 @@ salesTaxAll []       = []
 salesTaxAll (x : xs) = salesTax x : salesTaxAll xs
 --           ^   ^                  
 --        head   tail             
-{- SAY:
-  # Recursion does not have to be scary!
-  SAY:
-    We don't have call frames or stacks of environments with this sort of recursion.
-    We can think about this recursion with a "copy and paste" mindset.
-    For example: 
-  WRITE:
-    salesTaxAll (1 : 2 : [])
-    SAY:
-      The key insight is we can "rewrite" by the equations above.
-      We "match" on the second equation, i.e.,
-      x = 1 and xs = (2 : []). Then...
-  = salesTax 1 : (salesTaxAll (2 : []))
-    {Apply snd equation again}
-  = salesTax 1 : salesTax 2 : (salesTaxAll [])
-    {Apply first equation}
-  = salesTax 1 : salesTax 2 : []
-  = [salesTax 1, salesTax 2]
+{-
+SAY:
+  Recursion does not have to be scary!
+SAY:
+  We don't have call frames or stacks of environments with this sort of recursion.
+  We can think about this recursion with a "copy and paste" mindset.
+  For example: 
+WRITE:
+  salesTaxAll (1 : 2 : [])
+SAY:
+  The key insight is we can "rewrite" by the equations above.
+  We "match" on the second equation, i.e.,
+  x = 1 and xs = (2 : []). Then...
+WRITE:
+= salesTax 1 : (salesTaxAll (2 : []))
+  {Apply snd equation again}
+= salesTax 1 : salesTax 2 : (salesTaxAll [])
+  {Apply first equation}
+= salesTax 1 : salesTax 2 : []
+= [salesTax 1, salesTax 2]
 
 WRITE:
-This is called *equational reasoning*. 
+  This is called *equational reasoning*. 
 
 SAY:
-Equational reasoning makes program behavior easier to predict, 
-analyze, optimize, and verify. We can use equational reasoning to
-- prove program correctness 
-- derive and implement optimizations
-Equational reasoning is also the fundamental basis for interactive
-theorem proves such as Lean, Roq, and Agda.
+  Equational reasoning makes program behavior easier to predict, 
+  analyze, optimize, and verify. We can use equational reasoning to
+  - prove program correctness 
+  - derive and implement optimizations
+  Equational reasoning is also the fundamental basis for interactive
+  theorem proves such as Lean, Roq, and Agda.
 
 SAY: 
-Moving on, let's see how this function works on `items`.
+  Moving on, let's see how this function works on `items`.
 
 -- >>> salesTaxAll items
 -- [21.400000000000002,37.45,53.5]
