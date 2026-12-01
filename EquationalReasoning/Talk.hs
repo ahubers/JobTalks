@@ -1,5 +1,10 @@
+module Talk where 
+import Data.Char (toUpper)
+import Prelude hiding 
+  (sum, concat, length, map, repeat, sqrt, filter, any, all, const, succ, reverse, unlines , negate)
+  
 {- -------------------------------------------------------------------------
-Talk for Westminster College
+Talk 
 Alex Hubers, University of Iowa
 ---------------------------------------------------------------------------- -} 
 -- introduction

@@ -2,11 +2,9 @@ module Talk where
 import Data.Char (toUpper)
 import Prelude hiding 
   (sum, concat, length, map, repeat, sqrt, filter, any, all, const, succ, reverse, unlines , negate)
-
+  
 {- -------------------------------------------------------------------------
-Talk for Westminster College
-----------------------------
-
+Talk 
 Alex Hubers, University of Iowa
 ---------------------------------------------------------------------------- -} 
 -- introduction
@@ -102,9 +100,8 @@ Alex Hubers, University of Iowa
 
 
 
-
 --------------------------------------------------------------------------------
--- 
+-- Equational Reasoning
 
 
 
@@ -200,9 +197,12 @@ Alex Hubers, University of Iowa
 
 
 
+
+
+
+
 --------------------------------------------------------------------------------
 -- *function composition*
-
 
 
 
